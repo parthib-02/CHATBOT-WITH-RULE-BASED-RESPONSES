@@ -1,0 +1,30 @@
+def chatbot_response(user_input):
+    user_input = user_input.lower()
+    if "hello" in user_input or "hi" in user_input:
+        return "Hi there! Nice to meet you."
+    elif "how are you" in user_input:
+        return "I'm doing well, thank you for asking! How about you?"
+    elif "your name" in user_input:
+        return "You can call me Nova, your friendly chatbot."
+    elif "what can you do" in user_input:
+        return "I can chat with you, answer simple questions, and keep you company."
+    elif "bye" in user_input:
+        return "See you later! Take care."
+    elif "thank you" in user_input or "thanks" in user_input:
+        return "No problem at all! Happy to help."
+    elif "time" in user_input:
+        import datetime
+        return f"The current time is {datetime.datetime.now().strftime('%H:%M:%S')}."
+    elif "date" in user_input:
+        import datetime
+        return f"Today's date is {datetime.datetime.now().strftime('%Y-%m-%d')}."
+    else:
+        return "Hmm... I didn’t get that. Could you say it differently?"
+
+print("ChatBot: Hi! Type 'bye' to exit.")
+while True:
+    user_input = input("You: ")
+    response = chatbot_response(user_input)
+    print("ChatBot:", response)
+    if "bye" in user_input.lower():
+        break
